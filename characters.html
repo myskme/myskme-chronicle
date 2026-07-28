@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>正典角色 · 世界编年史 II</title>
+<meta name="description" content="狼先生与他的学生们 · MYSKME 世界编年史 · 38 位正典角色收藏卡与典藏版 · Make Yourself Special &amp; Kind">
+<style>
+:root{
+  --paper:#f4efe3; --paper2:#efe8d8; --ink:#241f18; --ink2:#5c5344; --ink3:#8a7f6b;
+  --gold:#a8863c; --gold2:#c9a64a; --line:rgba(40,32,20,.14);
+  --night:#12100b; --nink:#efe6d2; --nink2:#a89b80; --ngold:#e8c768;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.9;
+  background-image:radial-gradient(1000px 520px at 50% -8%,rgba(168,134,60,.10),transparent 62%)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,64px) clamp(16px,4vw,40px) 110px;overflow-x:hidden}
+a{color:inherit}
+.cover{text-align:center;padding:clamp(22px,6vw,64px) 0 clamp(24px,4vw,44px);border-bottom:1px solid var(--line)}
+.kick{font-size:11px;letter-spacing:.5em;color:var(--gold);text-transform:uppercase}
+.cover h1{font-size:clamp(40px,9vw,78px);font-weight:600;letter-spacing:.28em;margin:.16em 0 .06em;text-indent:.28em;
+  background:linear-gradient(180deg,var(--ink) 30%,var(--gold) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .st{font-size:clamp(13px,2vw,16px);letter-spacing:.26em;color:var(--ink2)}
+.cover .lead{max-width:30em;margin:22px auto 0;font-size:13.5px;color:var(--ink2);line-height:2.05}
+.cover .meta{margin-top:20px;font-size:11px;letter-spacing:.2em;color:var(--ink3)}
+.grp{margin:clamp(40px,7vw,72px) 0 clamp(14px,2vw,22px);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding-bottom:10px;border-bottom:1px solid var(--line)}
+.grp h2{font-size:19px;font-weight:600;letter-spacing:.2em;margin:0}
+.grp .gsub{font-size:12px;color:var(--ink3);letter-spacing:.1em;font-style:italic;flex:1}
+.grp .gn{font-size:11px;color:var(--gold);letter-spacing:.12em}
+/* 卡是暗底器物,纸面上要给暗展柜衬底才读得出(同 relics 的处理) */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:clamp(12px,2vw,20px)}
+.pc{appearance:none;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:center;display:block}
+.pc-art{display:block;position:relative;border-radius:5px;overflow:hidden;background:var(--night);
+  box-shadow:0 8px 24px rgba(40,30,10,.22);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.pc-art img{display:block;width:100%;aspect-ratio:540/756;object-fit:cover}
+.pc:hover .pc-art,.pc:focus-visible .pc-art{transform:translateY(-4px);box-shadow:0 14px 34px rgba(40,30,10,.32);border-color:var(--rc)}
+.pc:focus-visible{outline:none}
+.pc-cap{display:block;margin-top:8px;line-height:1.5}
+.pc-cap b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.1em}
+.pc-cap i{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+/* 详情灯箱 */
+.lb{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,44px)}
+.lb.on{display:flex}
+.lb-bg{position:absolute;inset:0;background:rgba(10,9,7,.86);backdrop-filter:blur(3px)}
+.lb-box{position:relative;z-index:1;max-width:840px;width:100%;max-height:100%;overflow:auto;
+  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,34px);align-items:start;
+  background:var(--night);color:var(--nink);border:1px solid rgba(232,199,104,.3);border-radius:7px;
+  padding:clamp(18px,3vw,32px);box-shadow:0 26px 70px rgba(0,0,0,.6)}
+.lb-art{margin:0;position:relative}
+.lb-art img{display:block;width:100%;aspect-ratio:540/756;object-fit:cover;border-radius:5px;
+  border:1px solid rgba(232,199,104,.26);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.lb-sp{margin-top:10px;width:100%;appearance:none;cursor:pointer;font:inherit;letter-spacing:.16em;font-size:12px;
+  padding:9px 12px;border-radius:4px;color:var(--ngold);background:rgba(232,199,104,.08);
+  border:1px solid rgba(232,199,104,.42);transition:.2s}
+.lb-sp:hover{background:rgba(232,199,104,.16)}
+.lb-en{font-size:10.5px;letter-spacing:.32em;color:var(--ngold);text-transform:uppercase}
+.lb-box h3{margin:.2em 0 .1em;font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:.16em}
+.lb-role{font-size:13px;color:var(--nink2);letter-spacing:.08em}
+.lb-tags{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:7px}
+.lb-tags span{font-size:11.5px;letter-spacing:.1em;color:var(--nink2);
+  border:1px solid rgba(232,199,104,.26);border-radius:20px;padding:4px 12px}
+.lb-tags span.rar{color:var(--night);font-weight:600;border-color:transparent}
+.lb-q{margin:18px 0 0;padding-left:14px;border-left:2px solid var(--ngold);font-size:15px;color:var(--nink);letter-spacing:.02em}
+.lb-st{margin-top:16px;display:flex;gap:18px;font-size:12px;color:var(--nink2);letter-spacing:.1em}
+.lb-st b{color:var(--ngold);font-weight:600}
+.lb-x{position:absolute;top:10px;right:12px;z-index:2;appearance:none;border:0;background:none;cursor:pointer;
+  color:var(--nink2);font-size:24px;line-height:1;padding:6px}
+.lb-x:hover{color:var(--ngold)}
+@media(max-width:640px){
+  .lb-box{grid-template-columns:1fr}
+  .lb-art{max-width:230px;margin:0 auto}
+}
+.foot{margin-top:clamp(54px,8vw,96px);padding-top:26px;border-top:1px solid var(--line);text-align:center}
+.foot .mys{font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+.foot .nav{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.foot .nav a{font-size:12.5px;letter-spacing:.12em;color:var(--ink2);border:1px solid var(--line);
+  border-radius:22px;padding:7px 18px;text-decoration:none;transition:.2s;background:rgba(168,134,60,.05)}
+.foot .nav a:hover{color:var(--gold);border-color:rgba(168,134,60,.5)}
+.foot .note{margin-top:20px;font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kick">Canonical Characters</div>
+    <h1>正典角色</h1>
+    <div class="st">狼 先 生 与 他 的 学 生 们 · 世 界 编 年 史 II</div>
+    <p class="lead">每个学生是一种动物，每种动物是一道题。<br>38 张收藏卡，点开任意一张，翻到它的典藏版。</p>
+    <div class="meta">38 位 · 收藏卡与典藏版 · 数据取自正典</div>
+  </header>
+
+  <section>
+    <div class="grp"><h2>一 · 导师</h2><span class="gsub">只教一件事：把自己变得有趣一点</span><span class="gn">1</span></div>
+    <div class="pgrid">
+      <button class="pc" data-id="wolf" style="--rc:#d8b24a" aria-label="狼先生 · 导师">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/wolf.jpg" alt="狼先生 收藏卡"></span>
+        <span class="pc-cap"><b>狼先生</b><i>灰狼</i></span>
+      </button>
+    </div>
+  </section>
+  <section>
+    <div class="grp"><h2>二 · 光明学徒</h2><span class="gsub">谷地学院的学生们，各持一种本相与一道题</span><span class="gn">24</span></div>
+    <div class="pgrid">
+      <button class="pc" data-id="zi" style="--rc:#d8b24a" aria-label="梓 · 归来者·先见">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/zi.jpg" alt="梓 收藏卡"></span>
+        <span class="pc-cap"><b>梓</b><i>梅花鹿</i></span>
+      </button>
+      <button class="pc" data-id="zeng" style="--rc:#b07ce8" aria-label="增 · 先锋·怒击">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/zeng.jpg" alt="增 收藏卡"></span>
+        <span class="pc-cap"><b>增</b><i>亚洲黑熊</i></span>
+      </button>
+      <button class="pc" data-id="hai" style="--rc:#b07ce8" aria-label="海 · 街舞者·震荡波">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/hai.jpg" alt="海 收藏卡"></span>
+        <span class="pc-cap"><b>海</b><i>驼鹿</i></span>
+      </button>
+      <button class="pc" data-id="hao" style="--rc:#b07ce8" aria-label="浩 · 护守者·反弹之墙">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/hao.jpg" alt="浩 收藏卡"></span>
+        <span class="pc-cap"><b>浩</b><i>原牛</i></span>
+      </button>
+      <button class="pc" data-id="jin" style="--rc:#b07ce8" aria-label="瑾 · 争头名·暴击">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/jin.jpg" alt="瑾 收藏卡"></span>
+        <span class="pc-cap"><b>瑾</b><i>赤狐</i></span>
+      </button>
+      <button class="pc" data-id="lin" style="--rc:#b07ce8" aria-label="琳 · 护剑人·剑弧">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/lin.jpg" alt="琳 收藏卡"></span>
+        <span class="pc-cap"><b>琳</b><i>挪威森林猫</i></span>
+      </button>
+      <button class="pc" data-id="nuo" style="--rc:#b07ce8" aria-label="诺 · 烧信人·羽弹远射">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/nuo.jpg" alt="诺 收藏卡"></span>
+        <span class="pc-cap"><b>诺</b><i>乌林鸮</i></span>
+      </button>
+      <button class="pc" data-id="rui" style="--rc:#b07ce8" aria-label="睿 · 难题手·重击">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/rui.jpg" alt="睿 收藏卡"></span>
+        <span class="pc-cap"><b>睿</b><i>雪豹</i></span>
+      </button>
+      <button class="pc" data-id="xi" style="--rc:#b07ce8" aria-label="晰 · 软抵抗·吸血快刃">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/xi.jpg" alt="晰 收藏卡"></span>
+        <span class="pc-cap"><b>晰</b><i>弗莱明巨兔</i></span>
+      </button>
+      <button class="pc" data-id="yu" style="--rc:#b07ce8" aria-label="屿 · 越界者·爆炸炮弹">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/yu.jpg" alt="屿 收藏卡"></span>
+        <span class="pc-cap"><b>屿</b><i>翻车鱼</i></span>
+      </button>
+      <button class="pc" data-id="yue" style="--rc:#b07ce8" aria-label="月 · 调和系·月光弹">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/yue.jpg" alt="月 收藏卡"></span>
+        <span class="pc-cap"><b>月</b><i>白狐</i></span>
+      </button>
+      <button class="pc" data-id="duo" style="--rc:#5aa9ff" aria-label="铎 · 棋局系·穿透蛇矢">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/duo.jpg" alt="铎 收藏卡"></span>
+        <span class="pc-cap"><b>铎</b><i>蝮蛇</i></span>
+      </button>
+      <button class="pc" data-id="han" style="--rc:#5aa9ff" aria-label="涵 · 笔记供应者·环卫">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/han.jpg" alt="涵 收藏卡"></span>
+        <span class="pc-cap"><b>涵</b><i>帝企鹅</i></span>
+      </button>
+      <button class="pc" data-id="jia" style="--rc:#5aa9ff" aria-label="佳 · 探问者·法师">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/jia.jpg" alt="佳 收藏卡"></span>
+        <span class="pc-cap"><b>佳</b><i>丹顶鹤</i></span>
+      </button>
+      <button class="pc" data-id="lu" style="--rc:#5aa9ff" aria-label="璐 · 声作者·音波">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/lu.jpg" alt="璐 收藏卡"></span>
+        <span class="pc-cap"><b>璐</b><i>画眉鸟</i></span>
+      </button>
+      <button class="pc" data-id="qi" style="--rc:#5aa9ff" aria-label="麒 · 决斗者·冲撞">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/qi.jpg" alt="麒 收藏卡"></span>
+        <span class="pc-cap"><b>麒</b><i>大白鲨</i></span>
+      </button>
+      <button class="pc" data-id="wen" style="--rc:#5aa9ff" aria-label="文 · 觉醒者·背水狂化">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/wen.jpg" alt="文 收藏卡"></span>
+        <span class="pc-cap"><b>文</b><i>雪狼</i></span>
+      </button>
+      <button class="pc" data-id="yang" style="--rc:#5aa9ff" aria-label="洋 · 独行者·战士">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/yang.jpg" alt="洋 收藏卡"></span>
+        <span class="pc-cap"><b>洋</b><i>大熊猫</i></span>
+      </button>
+      <button class="pc" data-id="rong" style="--rc:#9fb0c0" aria-label="荣 · 飞探者·刺客">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/rong.jpg" alt="荣 收藏卡"></span>
+        <span class="pc-cap"><b>荣</b><i>游隼</i></span>
+      </button>
+      <button class="pc" data-id="wei" style="--rc:#9fb0c0" aria-label="炜 · 暖光·辅助">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/wei.jpg" alt="炜 收藏卡"></span>
+        <span class="pc-cap"><b>炜</b><i>小熊猫</i></span>
+      </button>
+      <button class="pc" data-id="xiao" style="--rc:#9fb0c0" aria-label="晓 · 静默者·辅助">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/xiao.jpg" alt="晓 收藏卡"></span>
+        <span class="pc-cap"><b>晓</b><i>飞鼠</i></span>
+      </button>
+      <button class="pc" data-id="xin" style="--rc:#9fb0c0" aria-label="欣 · 边界者·辅助">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/xin.jpg" alt="欣 收藏卡"></span>
+        <span class="pc-cap"><b>欣</b><i>刺猬</i></span>
+      </button>
+      <button class="pc" data-id="chen" style="--rc:#5aa9ff" aria-label="宸 · 弓的收藏者 · 新学徒">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/chen.jpg" alt="宸 收藏卡"></span>
+        <span class="pc-cap"><b>宸</b><i>猎豹</i></span>
+      </button>
+      <button class="pc" data-id="jun" style="--rc:#9fb0c0" aria-label="钧 · 新学徒 · 前锋苗子">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/jun.jpg" alt="钧 收藏卡"></span>
+        <span class="pc-cap"><b>钧</b><i>华南虎</i></span>
+      </button>
+    </div>
+  </section>
+  <section>
+    <div class="grp"><h2>三 · 黑域</h2><span class="gsub">最好的囚笼，让人心甘情愿地走进去</span><span class="gn">9</span></div>
+    <div class="pgrid">
+      <button class="pc" data-id="ye" style="--rc:#d8b24a" aria-label="叶王 · 最终BOSS·网纹蟒女王">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/ye.jpg" alt="叶王 收藏卡"></span>
+        <span class="pc-cap"><b>叶王</b><i>网纹蟒</i></span>
+      </button>
+      <button class="pc" data-id="wan" style="--rc:#5aa9ff" aria-label="菀 · 透明者">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/wan.jpg" alt="菀 收藏卡"></span>
+        <span class="pc-cap"><b>菀</b><i>星鸦</i></span>
+      </button>
+      <button class="pc" data-id="hang" style="--rc:#ff5c8a" aria-label="航 · 头目·特殊">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/hang.jpg" alt="航 收藏卡"></span>
+        <span class="pc-cap"><b>航</b><i>暗王蛇</i></span>
+      </button>
+      <button class="pc" data-id="hui" style="--rc:#ff5c8a" aria-label="慧 · 头目·特殊">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/hui.jpg" alt="慧 收藏卡"></span>
+        <span class="pc-cap"><b>慧</b><i>西伯利亚虎</i></span>
+      </button>
+      <button class="pc" data-id="parrot" style="--rc:#ff5c8a" aria-label="鹦鹉教授 · 头目·特殊">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/parrot.jpg" alt="鹦鹉教授 收藏卡"></span>
+        <span class="pc-cap"><b>鹦鹉教授</b><i>鹦鹉</i></span>
+      </button>
+      <button class="pc" data-id="xuan" style="--rc:#ff5c8a" aria-label="璇 · 头目·特殊">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/xuan.jpg" alt="璇 收藏卡"></span>
+        <span class="pc-cap"><b>璇</b><i>狞猫</i></span>
+      </button>
+      <button class="pc" data-id="yin" style="--rc:#ff5c8a" aria-label="音 · 头目·特殊">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/yin.jpg" alt="音 收藏卡"></span>
+        <span class="pc-cap"><b>音</b><i>灰狼·双声</i></span>
+      </button>
+      <button class="pc" data-id="ke" style="--rc:#b07ce8" aria-label="克 · 画像的主人 · 暗流新客">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/ke.jpg" alt="克 收藏卡"></span>
+        <span class="pc-cap"><b>克</b><i>海豚</i></span>
+      </button>
+      <button class="pc" data-id="jie" style="--rc:#9fb0c0" aria-label="杰 · 新学徒 · 复读灰塔首徒">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/jie.jpg" alt="杰 收藏卡"></span>
+        <span class="pc-cap"><b>杰</b><i>跳蛛</i></span>
+      </button>
+    </div>
+  </section>
+  <section>
+    <div class="grp"><h2>四 · 中立</h2><span class="gsub">还没敲门的人，和敲过又回头的人</span><span class="gn">2</span></div>
+    <div class="pgrid">
+      <button class="pc" data-id="majun" style="--rc:#8a7f6b" aria-label="马将军 · 归正者·中立">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/majun.jpg" alt="马将军 收藏卡"></span>
+        <span class="pc-cap"><b>马将军</b><i>马</i></span>
+      </button>
+      <button class="pc" data-id="ming" style="--rc:#9fb0c0" aria-label="铭 · 新学徒 · 走向未定">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/ming.jpg" alt="铭 收藏卡"></span>
+        <span class="pc-cap"><b>铭</b><i>狸花猫</i></span>
+      </button>
+    </div>
+  </section>
+  <section>
+    <div class="grp"><h2>五 · 特殊</h2><span class="gsub">定稿人、小黑猫，以及留白本身</span><span class="gn">2</span></div>
+    <div class="pgrid">
+      <button class="pc" data-id="blackcat" style="--rc:#ff5c8a" aria-label="小黑猫 · 电子宠物">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/blackcat.jpg" alt="小黑猫 收藏卡"></span>
+        <span class="pc-cap"><b>小黑猫</b><i>黑猫</i></span>
+      </button>
+      <button class="pc" data-id="one" style="--rc:#ff5c8a" aria-label="一 · 神秘定稿人">
+        <span class="pc-art"><img loading="lazy" src="assets/cards/one.jpg" alt="一 收藏卡"></span>
+        <span class="pc-cap"><b>一</b><i>天鹅</i></span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="mys">Make Yourself Special &amp; Kind</div>
+    <div class="nav">
+      <a href="index.html">世界编年史</a>
+      <a href="wuyue.html">无月图册</a>
+      <a href="locations.html">正典地点</a>
+      <a href="relics.html">正典信物</a>
+      <a href="moments.html">正典名场面</a>
+      <a href="https://myskme.github.io/myskme-hub/">作品总目</a>
+    </div>
+    <div class="note">卡面与数值取自《角色大宝典》与 characters.json；设定冲突一律以实体收藏卡卡面为最高基准。</div>
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="角色详情">
+  <div class="lb-bg" data-close></div>
+  <div class="lb-box">
+    <button class="lb-x" data-close aria-label="关闭">&times;</button>
+    <figure class="lb-art">
+      <img id="lbImg" src="" alt="">
+      <button class="lb-sp" id="lbSp">典 藏 版</button>
+    </figure>
+    <div>
+      <div class="lb-en" id="lbFac"></div>
+      <h3 id="lbName"></h3>
+      <div class="lb-role" id="lbRole"></div>
+      <div class="lb-tags" id="lbTags"></div>
+      <blockquote class="lb-q" id="lbQuote"></blockquote>
+      <div class="lb-st" id="lbStats"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var D = {"wolf": {"n": "狼先生", "r": "UR", "ro": "导师", "a": "灰狼", "z": "天秤座", "q": "温和威严。", "f": "导师", "s": {"hp": 168, "atk": 15, "spd": 2.4}}, "zi": {"n": "梓", "r": "UR", "ro": "归来者·先见", "a": "梅花鹿", "z": "处女座", "q": "走得再远，我的课桌一直在这里。", "f": "光明学徒", "s": {"hp": 104, "atk": 16, "spd": 2.9}}, "zeng": {"n": "增", "r": "SSR", "ro": "先锋·怒击", "a": "亚洲黑熊", "z": "水瓶座", "q": "我先上——你们可要跟上来啊。", "f": "光明学徒", "s": {"hp": 162, "atk": 10, "spd": 2.0}}, "hai": {"n": "海", "r": "SSR", "ro": "街舞者·震荡波", "a": "驼鹿", "z": "射手座", "q": "你值得你的爱与关怀。", "f": "光明学徒", "s": {"hp": 100, "atk": 9, "spd": 2.7}}, "hao": {"n": "浩", "r": "SSR", "ro": "护守者·反弹之墙", "a": "原牛", "z": "水瓶座", "q": "最好的防守，是从不冒犯。", "f": "光明学徒", "s": {"hp": 150, "atk": 8, "spd": 2.1}}, "jin": {"n": "瑾", "r": "SSR", "ro": "争头名·暴击", "a": "赤狐", "z": "水瓶座", "q": "从最强的人那里拿，才算数。", "f": "光明学徒", "s": {"hp": 90, "atk": 9, "spd": 2.9}}, "lin": {"n": "琳", "r": "SSR", "ro": "护剑人·剑弧", "a": "挪威森林猫", "z": "狮子座", "q": "并非所有迷途之人都是迷失的。", "f": "光明学徒", "s": {"hp": 110, "atk": 10, "spd": 2.6}}, "nuo": {"n": "诺", "r": "SSR", "ro": "烧信人·羽弹远射", "a": "乌林鸮", "z": "天蝎座", "q": "认识自己，是一切智慧的开端。", "f": "光明学徒", "s": {"hp": 88, "atk": 8, "spd": 2.5}}, "rui": {"n": "睿", "r": "SSR", "ro": "难题手·重击", "a": "雪豹", "z": "水瓶座", "q": "跳出去，网会出现的。", "f": "光明学徒", "s": {"hp": 104, "atk": 15, "spd": 2.3}}, "xi": {"n": "晰", "r": "SSR", "ro": "软抵抗·吸血快刃", "a": "弗莱明巨兔", "z": "双鱼座", "q": "我不怕风暴，我正在学习驾驭我的船。", "f": "光明学徒", "s": {"hp": 86, "atk": 8, "spd": 3.0}}, "yu": {"n": "屿", "r": "SSR", "ro": "越界者·爆炸炮弹", "a": "翻车鱼", "z": "白羊座", "q": "随波逐流，但要知道河流通向哪里。", "f": "光明学徒", "s": {"hp": 96, "atk": 11, "spd": 2.4}}, "yue": {"n": "月", "r": "SSR", "ro": "调和系·月光弹", "a": "白狐", "z": "天秤座", "q": "称量是为了相遇，不是为了对错。", "f": "光明学徒", "s": {"hp": 92, "atk": 8, "spd": 2.6}}, "duo": {"n": "铎", "r": "SR", "ro": "棋局系·穿透蛇矢", "a": "蝮蛇", "z": "双子座", "q": "我不说话，是没想好怎么说才有意思。", "f": "光明学徒", "s": {"hp": 90, "atk": 9, "spd": 2.6}}, "han": {"n": "涵", "r": "SR", "ro": "笔记供应者·环卫", "a": "帝企鹅", "z": "处女座", "q": "坚持是一场接一场的短跑。", "f": "光明学徒", "s": {"hp": 120, "atk": 7, "spd": 2.3}}, "jia": {"n": "佳", "r": "SR", "ro": "探问者·法师", "a": "丹顶鹤", "z": "水瓶座", "q": "我学得越多，越发现自己不知道的有多少。", "f": "光明学徒", "s": {"hp": 92, "atk": 12, "spd": 2.6}}, "lu": {"n": "璐", "r": "SR", "ro": "声作者·音波", "a": "画眉鸟", "z": "处女座", "q": "见游戏 CHARS。", "f": "光明学徒", "s": {"hp": 88, "atk": 9, "spd": 2.5}}, "qi": {"n": "麒", "r": "SR", "ro": "决斗者·冲撞", "a": "大白鲨", "z": "白羊座", "q": "我是命运的主人，是灵魂的船长。", "f": "光明学徒", "s": {"hp": 100, "atk": 9, "spd": 2.8}}, "wen": {"n": "文", "r": "SR", "ro": "觉醒者·背水狂化", "a": "雪狼", "z": "狮子座", "q": "等我醒过来那一天，你们就知道我是谁了。", "f": "光明学徒", "s": {"hp": 95, "atk": 10, "spd": 2.7}}, "yang": {"n": "洋", "r": "SR", "ro": "独行者·战士", "a": "大熊猫", "z": "射手座", "q": "我们征服的不是山，而是我们自己。", "f": "光明学徒", "s": {"hp": 118, "atk": 11, "spd": 2.2}}, "rong": {"n": "荣", "r": "R", "ro": "飞探者·刺客", "a": "游隼", "z": "双子座", "q": "站在原地，什么也会过期。", "f": "光明学徒", "s": {"hp": 82, "atk": 10, "spd": 2.9}}, "wei": {"n": "炜", "r": "R", "ro": "暖光·辅助", "a": "小熊猫", "z": "天蝎座", "q": "别客气。取到那一杯就行。", "f": "光明学徒", "s": {"hp": 88, "atk": 8, "spd": 2.5}}, "xiao": {"n": "晓", "r": "R", "ro": "静默者·辅助", "a": "飞鼠", "z": "处女座", "q": "我话不多，想说的都写给你看。", "f": "光明学徒", "s": {"hp": 84, "atk": 8, "spd": 2.7}}, "xin": {"n": "欣", "r": "R", "ro": "边界者·辅助", "a": "刺猬", "z": "射手座", "q": "跌倒七次，站起来八次。", "f": "光明学徒", "s": {"hp": 96, "atk": 8, "spd": 2.4}}, "ye": {"n": "叶王", "r": "UR", "ro": "最终BOSS·网纹蟒女王", "a": "网纹蟒", "z": "水瓶座", "q": "最好的囚笼，让人心甘情愿地走进去。", "f": "黑域", "s": {}}, "wan": {"n": "菀", "r": "SR", "ro": "透明者", "a": "星鸦", "z": "金牛座", "q": "一旦你尝过飞翔的滋味，便会永远仰望天空行走。", "f": "黑域", "s": {"hp": 90, "atk": 11, "spd": 2.7}}, "hang": {"n": "航", "r": "SPECIAL", "ro": "头目·特殊", "a": "暗王蛇", "z": "水瓶座", "q": "这双眼睛的颜色，是我自己挑的。", "f": "黑域", "s": {}}, "hui": {"n": "慧", "r": "SPECIAL", "ro": "头目·特殊", "a": "西伯利亚虎", "z": "天秤座", "q": "我跟的是人，不是道理。", "f": "黑域", "s": {}}, "parrot": {"n": "鹦鹉教授", "r": "SPECIAL", "ro": "头目·特殊", "a": "鹦鹉", "z": "处女座", "q": "重复一百遍，直到真理肯点头。", "f": "黑域", "s": {"hp": 136, "atk": 12, "spd": 2.6}}, "xuan": {"n": "璇", "r": "SPECIAL", "ro": "头目·特殊", "a": "狞猫", "z": "摩羯座", "q": "吉他我留在原位了——有些调子，换个地方才弹得响。", "f": "黑域", "s": {}}, "yin": {"n": "音", "r": "SPECIAL", "ro": "头目·特殊", "a": "灰狼·双声", "z": "狮子座", "q": "琳不敢说出口的，由我来说。", "f": "黑域", "s": {}}, "majun": {"n": "马将军", "r": "N", "ro": "归正者·中立", "a": "马", "z": "摩羯座", "q": "要去成为你本可以成为的人，永远不会太晚。", "f": "中立", "s": {"hp": 130, "atk": 12, "spd": 2.1}}, "blackcat": {"n": "小黑猫", "r": "SPECIAL", "ro": "电子宠物", "a": "黑猫", "z": "双鱼座", "q": "喵。答案也许在尾巴上。", "f": "特殊", "s": {"hp": 136, "atk": 12, "spd": 2.6}}, "one": {"n": "一", "r": "SPECIAL", "ro": "神秘定稿人", "a": "天鹅", "z": "摩羯座", "q": "你们写满的地方，我来留白。", "f": "特殊", "s": {}}, "ke": {"n": "克", "r": "SSR", "ro": "画像的主人 · 暗流新客", "a": "海豚", "z": "射手座", "q": "我选的门，不用谁懂。", "f": "黑域", "s": {"hp": 92, "atk": 11, "spd": 2.8}}, "chen": {"n": "宸", "r": "SR", "ro": "弓的收藏者 · 新学徒", "a": "猎豹", "z": "射手座", "q": "线留着。", "f": "光明学徒", "s": {"hp": 86, "atk": 12, "spd": 3.0}}, "ming": {"n": "铭", "r": "R", "ro": "新学徒 · 走向未定", "a": "狸花猫", "z": "双鱼座", "q": "急什么，门又不会跑。", "f": "中立", "s": {"hp": 84, "atk": 9, "spd": 2.8}}, "jun": {"n": "钧", "r": "R", "ro": "新学徒 · 前锋苗子", "a": "华南虎", "z": "射手座", "q": "路我先趟。", "f": "光明学徒", "s": {"hp": 108, "atk": 10, "spd": 2.4}}, "jie": {"n": "杰", "r": "R", "ro": "新学徒 · 复读灰塔首徒", "a": "跳蛛", "z": "天蝎座", "q": "我不结网，我直接跳。", "f": "黑域", "s": {"hp": 80, "atk": 11, "spd": 3.0}}};
+var RC = {"UR": "#d8b24a", "SSR": "#b07ce8", "SR": "#5aa9ff", "R": "#9fb0c0", "N": "#8a7f6b", "SPECIAL": "#ff5c8a"};
+var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
+    spBtn = document.getElementById('lbSp'), cur = null, isSp = false;
+
+function paint(){
+  if(!cur) return;
+  var c = D[cur];
+  // 典藏版可能缺图,失败就退回普通卡,不让用户看到裂图
+  img.onerror = function(){ if(isSp){ isSp = false; spBtn.textContent='典 藏 版'; img.src='assets/cards/'+cur+'.jpg'; } };
+  img.src = (isSp ? 'assets/cards_sp/' : 'assets/cards/') + cur + '.jpg';
+  img.alt = c.n + (isSp ? ' 典藏版' : ' 收藏卡');
+}
+function open(id){
+  cur = id; isSp = false; spBtn.textContent = '典 藏 版';
+  var c = D[id]; if(!c) return;
+  document.getElementById('lbFac').textContent = c.f;
+  document.getElementById('lbName').textContent = c.n;
+  document.getElementById('lbRole').textContent = c.ro;
+  var t = document.getElementById('lbTags'); t.innerHTML = '';
+  if(c.r){ var r=document.createElement('span'); r.className='rar'; r.textContent=c.r;
+    r.style.background = RC[c.r] || '#9fb0c0'; t.appendChild(r); }
+  [c.a, c.z].forEach(function(v){ if(v){ var s=document.createElement('span'); s.textContent=v; t.appendChild(s); } });
+  document.getElementById('lbQuote').textContent = c.q ? ('「' + c.q + '」') : '';
+  var st = document.getElementById('lbStats');
+  st.innerHTML = (c.s && c.s.hp) ? ('生命 <b>'+c.s.hp+'</b>　攻击 <b>'+c.s.atk+'</b>　速度 <b>'+c.s.spd+'</b>') : '';
+  paint();
+  lb.classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; cur = null; }
+
+document.querySelectorAll('.pc').forEach(function(b){
+  b.addEventListener('click', function(){ open(b.getAttribute('data-id')); });
+});
+spBtn.addEventListener('click', function(){
+  isSp = !isSp; spBtn.textContent = isSp ? '标 准 版' : '典 藏 版'; paint();
+});
+lb.addEventListener('click', function(e){ if(e.target.hasAttribute('data-close')) close(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) close(); });
+</script>
+</body>
+</html>
